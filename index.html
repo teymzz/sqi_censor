@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="filter.css">
+</head>
+<body>
+    <div class="filter-pane">
+        <div class="header">
+            <div class="main">*Words Censor</div>
+            <div class="sub">
+                This simple app helps to filters vulgar words shown in the box below
+            </div>
+        </div>
+        <div class="form-area">
+            <div class="">
+                <div class="flag-area">
+                    <div id="flags">
+                        <div class="mark">
+                            <input type="checkbox" value="crazy" id="crazy"> 
+                            <label for="crazy" class="checkbox">
+                                <div class="marker"></div>
+                            </label>
+                            <label for="crazy">crazy</label>
+                        </div>
+                        <div class="mark">
+                            <input type="checkbox" value="shit" id="shit"> 
+                            <label for="shit" class="checkbox">
+                                <div class="marker"></div>
+                            </label>
+                            <label for="shit">shit</label>
+                        </div>
+                        <div class="mark">
+                            <input type="checkbox" value="stupid" id="stupid"> 
+                            <label for="stupid" class="checkbox">
+                                <div class="marker"></div>
+                            </label>
+                            <label for="stupid">stupid</label>
+                        </div>
+                        <div class="mark">
+                            <input type="checkbox" value="imbecile" id="imbecile"> 
+                            <label for="imbecile" class="checkbox">
+                                <div class="marker"></div>
+                            </label>
+                            <label for="imbecile">imbecile</label>
+                        </div>
+                        <div class="mark">
+                            <input type="checkbox" value="bastard" id="bastard"> 
+                            <label for="bastard" class="checkbox">
+                                <div class="marker"></div>
+                            </label>
+                            <label for="bastard">bastard</label>
+                        </div>
+                        <div class="mark">
+                            <input type="checkbox" value="idiot" id="idiot"> 
+                            <label for="idiot" class="checkbox">
+                                <div class="marker"></div>
+                            </label>
+                            <label for="idiot">idiot</label>
+                        </div>
+                        <div class="mark all">
+                            <input type="checkbox" value="all" id="all"> 
+                            <label for="all" onclick="allChecks()" class="checkbox">
+                                <div class="marker"></div>
+                            </label>
+                            <label for="all" onclick="allChecks()">ALL</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="input">
+                    <textarea id="sentence" rows="5"></textarea>
+                    <button class="filter" onclick="filter()">Filter</button>
+                </div>
+            </div>
+            <div id="screen">
+                <div id="response">
+                    <div class="censored">*Censored</div>
+                    <div id="message"></div>
+                </div>
+            </div>
+            <!-- <div class="">
+                <div class="">Sentence sample</div>
+                <div class="">
+                    This is a crazy shit censor application. I mean, why exactly will someone just decide 
+                    to censor my comments? They are just a bunch of stupid and idiotic imbecile bastards!
+                </div>
+            </div> -->
+        </div>
+    </div>
+    <script>
+        let flags = document.getElementById('flags');
+        let sentence = document.getElementById('sentence');
+        let screen = document.getElementById('screen');
+        let messageField = document.getElementById('message')
+
+        let crazy = document.getElementById('crazy');
+        let shit = document.getElementById('shit');
+        let stupid = document.getElementById('stupid');
+        let imbecile = document.getElementById('imbecile');
+        let bastard = document.getElementById('bastard');
+        let idiot = document.getElementById('idiot');
+        let allCheckers = document.getElementById('all');
+
+        function allChecks(){
+            if(allCheckers.checked){
+                crazy.checked =  shit.checked = stupid.checked = imbecile.checked = bastard.checked = idiot.checked = false;
+            }else{
+                crazy.checked =  shit.checked = stupid.checked = imbecile.checked = bastard.checked = idiot.checked = true;
+            }
+        }
+        function filter() {
+
+            let inputFlags = flags.value;
+            let censoredText = sentence.value
+
+            if(crazy.checked) censoredText = censoredText.replaceAll('crazy','cra<span class="asterisk">*</span>y');
+            if(shit.checked) censoredText = censoredText.replaceAll('shit','sh<span class="asterisk">*</span>t');
+            if(stupid.checked) censoredText = censoredText.replaceAll('stupid','stup<span class="asterisk">*</span>d');
+            if(imbecile.checked) censoredText = censoredText.replaceAll('imbecile','imbec<span class="asterisk">*</span>le');
+            if(bastard.checked) censoredText = censoredText.replaceAll('bastard','bast<span class="asterisk">*</span>rd');
+            if(idiot.checked) censoredText = censoredText.replaceAll('idiot','idi<span class="asterisk">*</span>t');
+            
+            screen.style.display = 'block'
+            messageField.innerHTML = censoredText;
+
+        }
+    </script>
+</body>
+</html>
